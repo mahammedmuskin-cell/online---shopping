@@ -1,0 +1,465 @@
+{
+  "info": {
+    "name": "Online Shopping Microservices API",
+    "_postman_id": "a7c2d6e4-91b2-4e56-8f0a-1234567890ab",
+    "description": "Postman collection for testing Online Shopping Microservices directly and through the centralized API Gateway (port 8080).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayBaseUrl", "value": "http://localhost:8080" },
+    { "key": "userBaseUrl", "value": "http://localhost:8081" },
+    { "key": "productBaseUrl", "value": "http://localhost:8082" },
+    { "key": "orderBaseUrl", "value": "http://localhost:8083" },
+    { "key": "paymentBaseUrl", "value": "http://localhost:8084" },
+    { "key": "userId", "value": "1" },
+    { "key": "productId", "value": "1" },
+    { "key": "orderId", "value": "1" },
+    { "key": "paymentId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "API GATEWAY (8080)",
+      "item": [
+        {
+          "name": "Get Users Through Gateway",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/users",
+              "host": ["{{gatewayBaseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Register User Through Gateway",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gateway Customer\",\n  \"email\": \"gateway.customer@example.com\",\n  \"password\": \"SecurePass@123\",\n  \"phone\": \"+919876543210\",\n  \"address\": \"42 MG Road, Bengaluru\"\n}"
+            },
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/users/register",
+              "host": ["{{gatewayBaseUrl}}"],
+              "path": ["users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Get Products Through Gateway",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/products",
+              "host": ["{{gatewayBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "Add Product Through Gateway",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gateway Bluetooth Speaker\",\n  \"description\": \"Portable waterproof wireless speaker\",\n  \"category\": \"Electronics\",\n  \"price\": 1899.00,\n  \"quantity\": 20,\n  \"imageUrl\": \"https://example.com/images/speaker.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/products",
+              "host": ["{{gatewayBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "Get Orders Through Gateway",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/orders",
+              "host": ["{{gatewayBaseUrl}}"],
+              "path": ["orders"]
+            }
+          }
+        },
+        {
+          "name": "Place Order Through Gateway",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{userId}},\n  \"items\": [\n    {\n      \"productId\": {{productId}},\n      \"quantity\": 1\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/orders",
+              "host": ["{{gatewayBaseUrl}}"],
+              "path": ["orders"]
+            }
+          }
+        },
+        {
+          "name": "Get Payments Through Gateway",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/payments",
+              "host": ["{{gatewayBaseUrl}}"],
+              "path": ["payments"]
+            }
+          }
+        },
+        {
+          "name": "Make Payment Through Gateway",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": {{orderId}},\n  \"paymentMethod\": \"UPI\",\n  \"simulateFailure\": false\n}"
+            },
+            "url": {
+              "raw": "{{gatewayBaseUrl}}/payments",
+              "host": ["{{gatewayBaseUrl}}"],
+              "path": ["payments"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Service (8081)",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"password\": \"SecurePass@123\",\n  \"phone\": \"+919876543210\",\n  \"address\": \"42 MG Road, Bengaluru\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/users/register",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{userBaseUrl}}/users",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users"]
+            }
+          }
+        },
+        {
+          "name": "Get User By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{userBaseUrl}}/users/{{userId}}",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Users By Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{userBaseUrl}}/users/search?name=Aarav",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "search"],
+              "query": [{ "key": "name", "value": "Aarav" }]
+            }
+          }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Kumar Sharma\",\n  \"email\": \"aarav.sharma@example.com\",\n  \"phone\": \"9876543211\",\n  \"address\": \"101 Indiranagar, Bengaluru\"\n}"
+            },
+            "url": {
+              "raw": "{{userBaseUrl}}/users/{{userId}}",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{userBaseUrl}}/users/{{userId}}",
+              "host": ["{{userBaseUrl}}"],
+              "path": ["users", "{{userId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Product Service (8082)",
+      "item": [
+        {
+          "name": "Add Product",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Smart Fitness Watch\",\n  \"description\": \"AMOLED display smartwatch with heart rate tracking\",\n  \"category\": \"Electronics\",\n  \"price\": 2999.00,\n  \"quantity\": 25,\n  \"imageUrl\": \"https://example.com/images/smartwatch.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{productBaseUrl}}/products",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{productBaseUrl}}/products",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products"]
+            }
+          }
+        },
+        {
+          "name": "Get Product By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{productBaseUrl}}/products/{{productId}}",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Smart Fitness Watch Pro\",\n  \"description\": \"Updated AMOLED smartwatch\",\n  \"category\": \"Electronics\",\n  \"price\": 3499.00,\n  \"quantity\": 30,\n  \"imageUrl\": \"https://example.com/images/smartwatch-pro.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{productBaseUrl}}/products/{{productId}}",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            }
+          }
+        },
+        {
+          "name": "Search Products By Name",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{productBaseUrl}}/products/search?name=Wireless",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products", "search"],
+              "query": [{ "key": "name", "value": "Wireless" }]
+            }
+          }
+        },
+        {
+          "name": "Get Products By Category",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{productBaseUrl}}/products/category/Electronics",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products", "category", "Electronics"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{productBaseUrl}}/products/{{productId}}",
+              "host": ["{{productBaseUrl}}"],
+              "path": ["products", "{{productId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Order Service (8083)",
+      "item": [
+        {
+          "name": "Place Order",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": {{userId}},\n  \"items\": [\n    {\n      \"productId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"productId\": 2,\n      \"quantity\": 1\n    }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{orderBaseUrl}}/orders",
+              "host": ["{{orderBaseUrl}}"],
+              "path": ["orders"]
+            }
+          }
+        },
+        {
+          "name": "Get All Orders",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{orderBaseUrl}}/orders",
+              "host": ["{{orderBaseUrl}}"],
+              "path": ["orders"]
+            }
+          }
+        },
+        {
+          "name": "Get Order By ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{orderBaseUrl}}/orders/{{orderId}}",
+              "host": ["{{orderBaseUrl}}"],
+              "path": ["orders", "{{orderId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Orders By User ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{orderBaseUrl}}/orders/user/{{userId}}",
+              "host": ["{{orderBaseUrl}}"],
+              "path": ["orders", "user", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Update Order Status",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMED\"\n}"
+            },
+            "url": {
+              "raw": "{{orderBaseUrl}}/orders/{{orderId}}/status",
+              "host": ["{{orderBaseUrl}}"],
+              "path": ["orders", "{{orderId}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Cancel Order",
+          "request": {
+            "method": "DELETE",
+            "url": {
+              "raw": "{{orderBaseUrl}}/orders/{{orderId}}",
+              "host": ["{{orderBaseUrl}}"],
+              "path": ["orders", "{{orderId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payment Service (8084)",
+      "item": [
+        {
+          "name": "Process Simulated UPI Payment (Success)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": {{orderId}},\n  \"paymentMethod\": \"UPI\",\n  \"simulateFailure\": false\n}"
+            },
+            "description": "Expected outcome: 201 Created with paymentStatus=SUCCESS, simulated SIM-PAY-* reference, and Order Service transitions order to CONFIRMED.",
+            "url": {
+              "raw": "{{paymentBaseUrl}}/payments",
+              "host": ["{{paymentBaseUrl}}"],
+              "path": ["payments"]
+            }
+          }
+        },
+        {
+          "name": "Process Simulated Payment (Failure + Stock Restore)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orderId\": {{orderId}},\n  \"paymentMethod\": \"CARD\",\n  \"simulateFailure\": true\n}"
+            },
+            "description": "Expected outcome: 201 Created with paymentStatus=FAILED; Order Service transitions order to PAYMENT_FAILED and restores reserved stock once.",
+            "url": {
+              "raw": "{{paymentBaseUrl}}/payments",
+              "host": ["{{paymentBaseUrl}}"],
+              "path": ["payments"]
+            }
+          }
+        },
+        {
+          "name": "Get All Payments",
+          "request": {
+            "method": "GET",
+            "description": "Expected outcome: 200 OK with list of all simulated payment attempts.",
+            "url": {
+              "raw": "{{paymentBaseUrl}}/payments",
+              "host": ["{{paymentBaseUrl}}"],
+              "path": ["payments"]
+            }
+          }
+        },
+        {
+          "name": "Get Payment By ID",
+          "request": {
+            "method": "GET",
+            "description": "Expected outcome: 200 OK with payment details (or 404 if missing).",
+            "url": {
+              "raw": "{{paymentBaseUrl}}/payments/{{paymentId}}",
+              "host": ["{{paymentBaseUrl}}"],
+              "path": ["payments", "{{paymentId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Payments By Order ID",
+          "request": {
+            "method": "GET",
+            "description": "Expected outcome: 200 OK with all payment attempts for the specified order.",
+            "url": {
+              "raw": "{{paymentBaseUrl}}/payments/order/{{orderId}}",
+              "host": ["{{paymentBaseUrl}}"],
+              "path": ["payments", "order", "{{orderId}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

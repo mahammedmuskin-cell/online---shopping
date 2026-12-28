@@ -1,0 +1,113 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+
+  cloud:
+    loadbalancer:
+      cache:
+        ttl: 5s
+
+    gateway:
+      server:
+        webflux:
+          httpclient:
+            connect-timeout: 5000
+            response-timeout: 15s
+
+          discovery:
+            locator:
+              enabled: false
+
+          routes:
+            # ------------------------------------------------------------------
+            # Business Microservice Routes (Preserving original paths)
+            # ------------------------------------------------------------------
+            - id: user-service-route
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/users/**
+
+            - id: product-service-route
+              uri: lb://PRODUCT-SERVICE
+              predicates:
+                - Path=/products/**
+
+            - id: order-service-route
+              uri: lb://ORDER-SERVICE
+              predicates:
+                - Path=/orders/**
+
+            - id: payment-service-route
+              uri: lb://PAYMENT-SERVICE
+              predicates:
+                - Path=/payments/**
+
+            # ------------------------------------------------------------------
+            # Aggregated OpenAPI Specification Proxy Routes
+            # ------------------------------------------------------------------
+            - id: user-service-docs
+              uri: lb://USER-SERVICE
+              predicates:
+                - Path=/v3/api-docs/user-service
+              filters:
+                - RewritePath=/v3/api-docs/user-service, /v3/api-docs
+
+            - id: product-service-docs
+              uri: lb://PRODUCT-SERVICE
+              predicates:
+                - Path=/v3/api-docs/product-service
+              filters:
+                - RewritePath=/v3/api-docs/product-service, /v3/api-docs
+
+            - id: order-service-docs
+              uri: lb://ORDER-SERVICE
+              predicates:
+                - Path=/v3/api-docs/order-service
+              filters:
+                - RewritePath=/v3/api-docs/order-service, /v3/api-docs
+
+            - id: payment-service-docs
+              uri: lb://PAYMENT-SERVICE
+              predicates:
+                - Path=/v3/api-docs/payment-service
+              filters:
+                - RewritePath=/v3/api-docs/payment-service, /v3/api-docs
+
+eureka:
+  client:
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: ${EUREKA_URI:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+    appname: API-GATEWAY
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway
+  endpoint:
+    gateway:
+      access: read_only
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: User Service (8081)
+        url: /v3/api-docs/user-service
+      - name: Product Service (8082)
+        url: /v3/api-docs/product-service
+      - name: Order Service (8083)
+        url: /v3/api-docs/order-service
+      - name: Payment Service (8084)
+        url: /v3/api-docs/payment-service
+
+logging:
+  level:
+    com.shopping.apigateway: INFO
+    org.springframework.cloud.gateway: INFO
